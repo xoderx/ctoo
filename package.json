@@ -1,0 +1,15 @@
+{
+  "name": "acquire",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/lead-discovery",
+    "packages/crm",
+    "packages/dashboard"
+  ],
+  "scripts": {
+    "dev": "bun run --filter @acquire/dashboard dev",
+    "build": "bun run --filter '*' build",
+    "lint": "bun run --filter '*' lint"
+  }
+}
