@@ -50,3 +50,7 @@ ctoo/
 ## License
 
 Proprietary. All rights reserved.
+
+## Status
+
+🚧 Phase 1 — Platform scaffold complete. Core services and dashboard UI in place.
