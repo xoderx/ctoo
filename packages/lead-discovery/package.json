@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "discover": "bun run bin/discover.ts"
   },
   "dependencies": {
     "@acquire/shared": "workspace:*"
