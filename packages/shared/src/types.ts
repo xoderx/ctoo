@@ -14,8 +14,7 @@ export interface User {
   id: string;
   organization_id: string;
   email: string;
-  name: string;
-  role: "owner" | "admin" | "member";
+  role: string;
   created_at: string;
   updated_at: string;
 }
@@ -39,40 +38,64 @@ export type LeadStatus =
   | "closed_lost"
   | "archived";
 
-/** A discovered business lead, scoped to an organization. */
+/** Full lead schema — Phase 1 discovery + Phase 2 opportunity analysis. */
 export interface Lead {
   id: string;
   organization_id: string;
 
-  // Core identity
+  // ── Phase 1: Core identity ──
   business_name: string;
+  industry?: string;
   phone?: string;
   email?: string;
-  website?: string;
   address?: string;
   city?: string;
   state?: string;
-  postal_code?: string;
+  zip?: string;
   country?: string;
+  website?: string;
+  google_business_url?: string;
+  yelp_url?: string;
+  facebook_url?: string;
+  bbb_url?: string;
+  owner_name?: string;
+  social_profiles?: Record<string, string>;
+  hours?: Record<string, unknown>;
+  reviews_rating?: number;
+  reviews_count?: number;
+  photos?: string[];
+  business_description?: string;
+  estimated_company_size?: string;
+  estimated_revenue?: string;
+  years_in_business?: number;
 
-  // Discovery metadata
-  source: LeadSource;
-  source_id?: string; // external platform ID (Google Place ID, Yelp ID, etc.)
-  source_url?: string; // URL of the source listing
+  // ── Phase 2: Opportunity analysis ──
+  website_exists?: boolean;
+  website_age_days?: number;
+  website_speed_score?: number;
+  accessibility_score?: number;
+  seo_score?: number;
+  security_score?: number;
+  mobile_responsive?: boolean;
+  broken_links_count?: number;
+  has_schema_markup?: boolean;
+  has_analytics?: boolean;
+  google_business_optimized?: boolean;
+  social_activity_score?: number;
+  review_quality_score?: number;
 
-  // Enrichment data (populated by LeadDiscoveryService)
-  has_website: boolean;
-  website_quality?: "none" | "poor" | "fair" | "good" | "excellent";
-  google_rating?: number;
-  yelp_rating?: number;
-  review_count?: number;
-  categories?: string[];
+  // ── Computed scores ──
+  opportunity_score?: number;
+  estimated_lost_revenue?: number;
+  growth_score?: number;
+  buying_intent_score?: number;
+  overall_priority_score?: number;
 
-  // Pipeline
+  // ── Pipeline ──
   status: LeadStatus;
-  assigned_to?: string; // user id
+  source?: string;
   notes?: string;
-  score?: number; // 0-100 lead quality score
+  tags?: string[];
 
   created_at: string;
   updated_at: string;
@@ -80,15 +103,17 @@ export interface Lead {
 
 /** Filters for listing leads. */
 export interface LeadFilters {
-  organization_id: string;
   status?: LeadStatus;
-  source?: LeadSource;
+  industry?: string;
   city?: string;
   state?: string;
-  assigned_to?: string;
-  search?: string; // free-text search across name, email, etc.
+  search?: string;
+  min_score?: number;
+  max_score?: number;
   limit?: number;
   offset?: number;
+  order_by?: "score" | "date" | "name";
+  order_dir?: "asc" | "desc";
 }
 
 /** Paginated result wrapper. */

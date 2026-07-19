@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@acquire/crm": "workspace:*",
     "@acquire/shared": "workspace:*",
     "next": "^15.2.1",
     "react": "^19.0.0",

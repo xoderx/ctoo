@@ -13,9 +13,11 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@acquire/shared": "workspace:*"
+    "@acquire/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.49.1"
   },
   "devDependencies": {
+    "@types/node": "^22.13.5",
     "typescript": "^5.7.3"
   }
 }
