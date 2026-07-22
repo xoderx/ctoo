@@ -1,0 +1,48 @@
+# ── Acquire Platform Docker Compose ──
+# Local production-like testing environment.
+#
+# Usage:
+#   docker compose up -d              # Start all services
+#   docker compose up -d --build      # Rebuild and start
+#   docker compose logs -f            # Follow logs
+#   docker compose down               # Stop everything
+
+version: "3.8"
+
+services:
+  # ── Acquire Platform (landing + dashboard) ──
+  acquire:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PORT=3001
+      - SUPABASE_URL=${SUPABASE_URL:-}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # ── Optional: Supabase local development ──
+  # Uncomment to run Supabase locally for development/testing.
+  # Requires supabase CLI: https://supabase.com/docs/guides/cli
+  #
+  # supabase:
+  #   image: supabase/postgres:15.1.1.41
+  #   ports:
+  #     - "54322:5432"
+  #   environment:
+  #     POSTGRES_PASSWORD: postgres
+  #   volumes:
+  #     - supabase-data:/var/lib/postgresql/data
+  #     - ./supabase/migrations:/docker-entrypoint-initdb.d
+
+# volumes:
+#   supabase-data:
