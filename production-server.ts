@@ -135,7 +135,8 @@ async function main(): Promise<void> {
               }
               // Fall back to SSR handler
               else if (landingSSR) {
-                response = await landingSSR.fetch(req);
+                const handler = landingSSR.default || landingSSR;
+                response = await handler.fetch(req);
               }
               // 404
               else {
