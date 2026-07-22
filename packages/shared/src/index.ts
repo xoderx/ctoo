@@ -10,4 +10,5 @@ export type {
   LeadFilters,
   PaginatedResult,
   DiscoveryResult,
+  LeadAnalysis,
 } from "./types";

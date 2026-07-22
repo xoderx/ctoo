@@ -5,7 +5,8 @@
     "packages/shared",
     "packages/lead-discovery",
     "packages/crm",
-    "packages/dashboard"
+    "packages/dashboard",
+    "packages/analysis"
   ],
   "scripts": {
     "dev": "bun run --filter @acquire/dashboard dev",

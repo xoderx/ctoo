@@ -132,3 +132,23 @@ export interface DiscoveryResult {
   location: string;
   total_found: number;
 }
+
+/** Complete analysis output for a lead — Phase 2 opportunity analysis engine. */
+export interface LeadAnalysis {
+  website_speed_score: number;
+  accessibility_score: number;
+  seo_score: number;
+  security_score: number;
+  mobile_responsive: boolean;
+  broken_links_count: number;
+  has_schema_markup: boolean;
+  has_analytics: boolean;
+  google_business_optimized: boolean;
+  social_activity_score: number;
+  review_quality_score: number;
+  opportunity_score: number;
+  estimated_lost_revenue: number;
+  growth_score: number;
+  buying_intent_score: number;
+  overall_priority_score: number;
+}

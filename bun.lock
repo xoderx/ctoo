@@ -5,6 +5,17 @@
     "": {
       "name": "acquire",
     },
+    "packages/analysis": {
+      "name": "@acquire/analysis",
+      "version": "0.1.0",
+      "dependencies": {
+        "@acquire/shared": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.5",
+        "typescript": "^5.7.3",
+      },
+    },
     "packages/crm": {
       "name": "@acquire/crm",
       "version": "0.1.0",
@@ -21,6 +32,7 @@
       "name": "@acquire/dashboard",
       "version": "0.1.0",
       "dependencies": {
+        "@acquire/analysis": "workspace:*",
         "@acquire/crm": "workspace:*",
         "@acquire/shared": "workspace:*",
         "next": "^15.2.1",
@@ -60,6 +72,8 @@
     },
   },
   "packages": {
+    "@acquire/analysis": ["@acquire/analysis@workspace:packages/analysis"],
+
     "@acquire/crm": ["@acquire/crm@workspace:packages/crm"],
 
     "@acquire/dashboard": ["@acquire/dashboard@workspace:packages/dashboard"],

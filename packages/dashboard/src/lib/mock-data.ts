@@ -1,4 +1,7 @@
 import type { Lead } from "@acquire/shared";
+import { OpportunityAnalyzer } from "@acquire/analysis";
+
+const analyzer = new OpportunityAnalyzer();
 
 const MOCK_LEADS: Lead[] = [
   {
@@ -286,7 +289,7 @@ const MOCK_LEADS: Lead[] = [
     google_business_url: "https://maps.google.com/?cid=1007",
     yelp_url: "https://yelp.com/biz/evergreen-wellness-spa",
     facebook_url: "https://facebook.com/evergreenspa",
-    instagram_url: "https://instagram.com/evergreenspa",
+    social_profiles: { instagram: "https://instagram.com/evergreenspa" },
     reviews_rating: 4.7,
     reviews_count: 312,
     business_description: "Luxury spa treatments, massages, and wellness programs.",
@@ -945,7 +948,7 @@ const MOCK_LEADS: Lead[] = [
     website: "https://coralreeffitness.com",
     google_business_url: "https://maps.google.com/?cid=1022",
     yelp_url: "https://yelp.com/biz/coral-reef-fitness",
-    instagram_url: "https://instagram.com/coralreeffit",
+    social_profiles: { instagram: "https://instagram.com/coralreeffit" },
     reviews_rating: 4.5,
     reviews_count: 198,
     business_description: "Boutique gym offering HIIT, yoga, and personal training.",
@@ -1110,11 +1113,54 @@ const MOCK_LEADS: Lead[] = [
 ];
 
 export function getMockLeads(): Lead[] {
-  return MOCK_LEADS;
+  return MOCK_LEADS.map((lead) => {
+    const analysis = analyzer.analyze(lead);
+    return {
+      ...lead,
+      // Overwrite all computed fields with analyzer output
+      website_speed_score: analysis.website_speed_score,
+      accessibility_score: analysis.accessibility_score,
+      seo_score: analysis.seo_score,
+      security_score: analysis.security_score,
+      mobile_responsive: analysis.mobile_responsive,
+      broken_links_count: analysis.broken_links_count,
+      has_schema_markup: analysis.has_schema_markup,
+      has_analytics: analysis.has_analytics,
+      google_business_optimized: analysis.google_business_optimized,
+      social_activity_score: analysis.social_activity_score,
+      review_quality_score: analysis.review_quality_score,
+      opportunity_score: analysis.opportunity_score,
+      estimated_lost_revenue: analysis.estimated_lost_revenue,
+      growth_score: analysis.growth_score,
+      buying_intent_score: analysis.buying_intent_score,
+      overall_priority_score: analysis.overall_priority_score,
+    };
+  });
 }
 
 export function getMockLeadById(id: string): Lead | undefined {
-  return MOCK_LEADS.find((lead) => lead.id === id);
+  const lead = MOCK_LEADS.find((lead) => lead.id === id);
+  if (!lead) return undefined;
+  const analysis = analyzer.analyze(lead);
+  return {
+    ...lead,
+    website_speed_score: analysis.website_speed_score,
+    accessibility_score: analysis.accessibility_score,
+    seo_score: analysis.seo_score,
+    security_score: analysis.security_score,
+    mobile_responsive: analysis.mobile_responsive,
+    broken_links_count: analysis.broken_links_count,
+    has_schema_markup: analysis.has_schema_markup,
+    has_analytics: analysis.has_analytics,
+    google_business_optimized: analysis.google_business_optimized,
+    social_activity_score: analysis.social_activity_score,
+    review_quality_score: analysis.review_quality_score,
+    opportunity_score: analysis.opportunity_score,
+    estimated_lost_revenue: analysis.estimated_lost_revenue,
+    growth_score: analysis.growth_score,
+    buying_intent_score: analysis.buying_intent_score,
+    overall_priority_score: analysis.overall_priority_score,
+  };
 }
 
 export function getMockLeadCount(): number {
